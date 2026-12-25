@@ -1,77 +1,47 @@
-# Panduan server Khatulistiwa City
+# Panduan pusat update Khatulistiwa City
 
-Kerjakan di laptop atau komputer supaya gampang. Waktunya cukup sekali di awal. Setelah itu, update game cukup mengganti satu berkas.
+Folder ini dipasang di GitHub Pages. Game mengambil update dari sini. Main bareng memakai server umum.
 
-## Isi folder ini
+## Isi folder
 
-- `server.js`: servernya. Jangan diubah.
-- `package.json`: keterangan untuk Render. Jangan diubah.
-- `isi.json`: seluruh isi game terbaru. Berkas ini yang diganti setiap ada update.
-- `info.json`: tulisan kabar di menu utama. Boleh kamu ubah sendiri.
-- `PANDUAN.md`: panduan ini.
+- `index.html`: halaman untuk memeriksa apakah semuanya jalan.
+- `isi.json` dan `versi.json`: isi game terbaru. Selalu unggah keduanya bersamaan, jangan diubah.
+- `event.json`: event khusus buatanmu. Boleh diubah.
+- `info.json`: kabar di menu utama. Boleh diubah.
 
-## Bagian A: simpan berkas di GitHub
+## Memasang pertama kali
 
-1. Ekstrak `Server-Khatulistiwa-City.zip` di laptop.
-2. Buka https://github.com/signup dan buat akun. Kalau sudah punya, langsung masuk.
-3. Buka https://github.com/new
-4. Repository name: `khatulistiwa-server`. Pilih Private. Centang Add a README file. Tekan Create repository.
-5. Tekan Add file, lalu Upload files.
-6. Buka folder hasil ekstrak, pilih SEMUA berkas di dalamnya, seret ke halaman GitHub. Yang diseret berkasnya, bukan foldernya.
-7. Tunggu semua nama berkas muncul, lalu tekan Commit changes.
+1. Buka https://github.com/hardware129-dev/khatulistiwa-server/upload/main lalu seret semua berkas ini. Tunggu semua muncul, tekan Commit changes.
+2. Buka Settings, gulir ke Danger Zone, tekan Change visibility, pilih Public.
+3. Di Settings, buka Pages. Source: Deploy from a branch. Branch: main, folder / (root). Tekan Save.
+4. Tunggu beberapa menit, buka https://hardware129-dev.github.io/khatulistiwa-server/
 
-Benar kalau: di halaman repository langsung terlihat `server.js`, `package.json`, `info.json`, dan `isi.json`.
+Benar kalau tertulis "Pusat update menyala".
 
-## Bagian B: nyalakan server di Render
+## Setiap ada update
 
-1. Buka https://dashboard.render.com/register dan daftar pakai akun GitHub.
-2. Tekan New, lalu Web Service.
-3. Sambungkan GitHub kalau diminta, izinkan repository `khatulistiwa-server`, lalu pilih repository itu.
-4. Isi formulirnya:
-   - Name: `khatulistiwa-city` (kalau sudah dipakai orang, tambah angka)
-   - Language: Node
-   - Branch: main
-   - Root Directory: kosongkan
-   - Build Command: `npm install`
-   - Start Command: `node server.js`
-   - Instance Type: Free
-5. Tekan Deploy Web Service. Tunggu sampai statusnya Live.
-6. Salin alamat di bagian atas, bentuknya `https://khatulistiwa-city.onrender.com`.
+1. Unggah `isi.json` dan `versi.json` yang baru, lalu Commit changes.
+2. Tunggu beberapa menit, buka halaman di atas dan cek nomor versinya.
 
-Benar kalau: alamat itu dibuka di browser dan tertulis "Server menyala" dan "Isi game: versi 10".
+Pemain cukup membuka game, lalu menekan Mulai ulang.
 
-## Bagian C: sambungkan ke game
+## Menambah event sendiri
 
-1. Buka game, tekan Main bareng.
-2. Isi "Alamat server sendiri" dengan alamat tadi, lalu tekan Simpan server.
-3. Tunggu tulisan "Server tersambung". Kalau server sedang tertidur, bisa sampai satu menit.
+Setiap minggu game sudah menyusun tiga event baru sendiri. Untuk event khusus, buka `event.json` di GitHub, tekan ikon pensil, ubah, lalu Commit changes. Pemain mendapatkannya saat membuka game, tanpa update dan tanpa instal ulang.
 
-Supaya pemain lain tidak perlu mengisi, minta alamatnya ditanam ke APK sebelum APK dibagikan.
+- `nama`: paling panjang 34 huruf.
+- `tempat`: pilih satu: tugu, alun, jami, keraton, mujahidin, megamal, digulis, untan, radakng, warkop, flamboyan, kantor, bandara, rsud, damkar, kodam, taman, sekolah, balai, puskes, katedral, vihara, pancing, gym, pelabuhan.
+- `dari` dan `sampai`: tanggal, contoh `"2027-01-04"`. Paling lama 62 hari.
+- `jam`: jam buka dan tutup di dalam game, contoh `[9, 17]`.
+- `kegiatan`: `kumpul` (cari kupon), `lari` (lomba titik), `kuis`, atau `tonton`.
+- `hadiah`: uang di dalam game, paling besar 200000.
+- `kalimat`: ucapan warga di acara itu.
+- `soal`: khusus kuis. `benar` dihitung dari 0, jadi pilihan pertama adalah 0.
 
-## Bagian D: setiap ada update game
+Paling banyak 8 event. Setelah menyimpan, buka halaman pemeriksa. Kalau ada yang salah tulis, halaman itu memberi tahu.
 
-1. Dapatkan `isi.json` yang baru.
-2. Buka repository `khatulistiwa-server` di GitHub, tekan Add file, lalu Upload files.
-3. Seret `isi.json` yang baru, lalu Commit changes. Berkas lama otomatis tertimpa.
-4. Tunggu beberapa menit sampai Render selesai memasang ulang.
+## Jangan dilakukan
 
-Pemain cukup membuka game. Game mengunduh sendiri, lalu muncul tombol Mulai ulang. Uang dan misi tetap ada.
-
-APK baru hanya perlu kalau ada fitur yang menyentuh sistem HP. Kalau itu terjadi, isi `unduh` di `info.json` dengan link APK baru, dan pemain akan melihat tombol Unduh APK.
-
-## Mengubah kabar di menu
-
-Buka `info.json` di GitHub, tekan ikon pensil, ubah tulisan setelah `"kabar":`, lalu Commit changes. Jangan hapus tanda kutip dan komanya.
-
-## Kalau ada masalah
-
-- "Cannot find module server.js": berkas terunggah di dalam folder. Pindahkan ke halaman utama repository.
-- Halaman lama terbuka: paket gratis tertidur setelah 15 menit sepi. Tunggu sekitar satu menit.
-- "Isi game: belum ada": `isi.json` belum terunggah.
-- "Update gagal diunduh": `isi.json` berubah atau rusak. Unggah ulang berkas aslinya, jangan dibuka dan disimpan lewat editor.
-
-## Yang perlu diketahui
-
-- Server meneruskan posisi, pesan, dan gerak antar pemain. Uang dan misi tersimpan di HP masing-masing. Belum ada akun atau pencegah curang.
-- Batas: 16 pemain per ruangan, 200 pemain total.
-- Game hanya menerima `isi.json` yang ditandatangani kunci pembuatnya. Jangan pernah mengunggah berkas kunci ke GitHub.
+- Jangan mengganti nama akun atau nama repository. Alamatnya sudah tertanam di APK.
+- Jangan mengunggah berkas cadangan rahasia atau berkas `.pem`.
+- Jangan membuat repository Private lagi. Update akan berhenti.

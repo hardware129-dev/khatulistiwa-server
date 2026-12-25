@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Khatulistiwa City: pusat update</title>
+<style>body{margin:0;background:#0f2a2e;color:#f3efe2;font:17px/1.55 system-ui,sans-serif}main{max-width:560px;margin:0 auto;padding:36px 20px}h1{font-size:28px;line-height:1.2;margin:0}h1 small{display:block;font-size:16px;font-weight:400;color:#f6c731;margin-top:4px}h2{font-size:18px;margin:30px 0 4px}li{margin:4px 0}ul{padding-left:20px;margin:6px 0}a{color:#f6c731}.a{color:#8fe3a4}.b{color:#ffb09c}</style></head>
+<body><main><h1>Khatulistiwa City<small>by clickerptk.id</small></h1>
+<h2>Update game</h2><p id="v">Memeriksa...</p><p id="k"></p><p id="u"></p>
+<h2>Server main bareng</h2><ul id="s"></ul>
+<script>
+const $ = (i) => document.getElementById(i), tulis = (e, t, c) => { e.textContent = t; e.className = c; }, ambil = async (u) => { const r = await fetch(u + "?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw 0; return r; };
+(async () => {
+  try {
+    const v = await (await ambil("versi.json")).json(), b = new Uint8Array(await (await ambil("isi.json")).arrayBuffer()), n = b.indexOf(10), h = JSON.parse(new TextDecoder().decode(b.subarray(0, n)));
+    if (h.versi !== v.versi) tulis($("v"), "isi.json (versi " + h.versi + ") dan versi.json (versi " + v.versi + ") tidak cocok. Unggah keduanya bersamaan.", "b");
+    else if (b.length - n - 1 !== v.ukuran) tulis($("v"), "isi.json berubah atau belum terunggah utuh. Unggah ulang berkas aslinya.", "b");
+    else tulis($("v"), "Pusat update menyala. Isi game: versi " + v.versi, "a");
+  } catch (e) { tulis($("v"), "isi.json atau versi.json belum terbaca.", "b"); }
+  try { const d = await (await ambil("info.json")).json(); $("k").textContent = d.kabar || ""; if (/^https:\/\//.test(d.unduh || "")) { const a = document.createElement("a"); a.href = d.unduh; a.textContent = "Unduh APK"; $("u").append(a); } } catch (e) { tulis($("k"), "info.json salah tulis. Periksa tanda kutip dan komanya.", "b"); }
+})();
+(async () => { const l = document.createElement("p"); $("u").after(l); try { const L = await (await ambil("event.json")).json(), T = /^\d{4}-\d{2}-\d{2}$/, G = ["kumpul", "lari", "kuis", "tonton"], X = []; if (!Array.isArray(L)) throw 0; L.forEach((q, i) => { const n = q && q.nama || "nomor " + (i + 1); if (!q || !q.nama) X.push(n + " belum ada nama"); else if (!T.test(q.dari || "") || q.sampai && !T.test(q.sampai)) X.push(n + ": tanggal harus seperti 2027-01-04"); else if (q.sampai && q.sampai < q.dari) X.push(n + ": tanggal sampai lebih awal dari tanggal dari"); else if (!Array.isArray(q.jam) || !(q.jam[0] >= 0 && q.jam[1] > q.jam[0] && q.jam[1] <= 24)) X.push(n + ": jam harus seperti [9, 17]"); else if (q.kegiatan && !G.includes(q.kegiatan)) X.push(n + ": kegiatan tidak dikenal"); }); if (L.length > 8) X.push("paling banyak 8 event"); tulis(l, X.length ? "event.json perlu diperbaiki. " + X.join("; ") : "Event khusus: " + (L.map(q => q.nama + " (" + q.dari + ")").join(", ") || "tidak ada"), X.length ? "b" : "a"); } catch (e) { tulis(l, "event.json belum terbaca. Periksa tanda kutip dan komanya.", "b"); } })();
+// sambung ke tiap server umum, kirim salam MQTT, tunggu jawabannya
+for (const u of ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"]) {
+  const l = document.createElement("li"), nama = u.split("/")[2].split(":")[0]; let beres = 0; l.textContent = nama + ": memeriksa..."; $("s").append(l);
+  const akhir = (ok) => { if (beres) return; beres = 1; tulis(l, nama + (ok ? ": tersambung" : ": tidak menjawab"), ok ? "a" : "b"); try { w.close(); } catch (e) {} };
+  let w; try { w = new WebSocket(u, "mqtt"); w.binaryType = "arraybuffer"; w.onopen = () => { const id = "ptkcek" + Math.random().toString(36).slice(2, 10), i = [...id].map(c => c.charCodeAt(0)); w.send(new Uint8Array([0x10, 12 + i.length, 0, 4, 77, 81, 84, 84, 4, 2, 0, 30, 0, i.length, ...i])); }; w.onmessage = (e) => { const b = new Uint8Array(e.data); akhir(b[0] === 0x20 && b[3] === 0); }; w.onerror = w.onclose = () => akhir(0); } catch (e) { akhir(0); }
+  setTimeout(() => akhir(0), 12000);
+}
+</script></main></body></html>
