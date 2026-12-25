@@ -1,0 +1,9 @@
+{
+  "name": "khatulistiwa-city-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Server main bareng Khatulistiwa City",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
