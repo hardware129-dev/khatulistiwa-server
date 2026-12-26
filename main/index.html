@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Khatulistiwa City</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="description" content="Khatulistiwa City by clickerptk.id, game dunia terbuka kota Pontianak">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Khatulistiwa City"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b2a25">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="icon" href="ikon-192.png">
+<style>html,body{margin:0;min-height:100%;background:#0b2a25;color:#fff6dd;font:17px/1.5 system-ui,-apple-system,sans-serif}main{box-sizing:border-box;max-width:440px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 22px 28px;text-align:center}main img{width:92px;height:92px;border-radius:21px}h1{font-size:27px;line-height:1.15;margin:12px 0 2px}h1 small{display:block;font-size:14px;font-weight:400;color:#f6c731}ol{text-align:left;padding-left:24px;margin:16px 0}li{margin:9px 0}b{color:#f6c731}button{font:600 17px system-ui,sans-serif;border:0;border-radius:12px;padding:13px 20px;min-height:48px;background:#e0432b;color:#fff;width:100%}button.k{background:#1c4a42;margin-top:10px}p.c{font-size:14px;color:#cfe3d8}.br{height:10px;border-radius:5px;background:#04100e;overflow:hidden;margin:18px 0 8px}.br i{display:block;height:100%;width:0;background:#f6c731}[hidden]{display:none!important}</style></head>
+<body><main><img src="ikon-192.png" alt=""><h1>Khatulistiwa City<small>by clickerptk.id, versi uji coba</small></h1>
+<section id="ps" hidden><ol><li>Buka halaman ini di <b>Safari</b>.</li><li>Tekan tombol <b>Bagikan</b> (kotak dengan panah ke atas).</li><li>Pilih <b>Tambah ke Layar Utama</b>, lalu <b>Tambah</b>.</li><li>Buka game dari ikonnya di layar utama.</li></ol><p class="c">Main dari ikon supaya layar penuh dan simpananmu aman. Simpanan di Safari dan di ikon terpisah.</p><button class="k" id="cb">Coba dulu di sini</button></section>
+<section id="mu"><div class="br"><i id="bi"></i></div><p id="ts">Menyiapkan game...</p><button id="ul" hidden>Coba lagi</button></section></main>
+<script>
+window.APK=1;window.prompt=function(){return null};
+(function(){
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+var E=function(i){return document.getElementById(i)},b64=function(t){return Uint8Array.from(atob(t),function(c){return c.charCodeAt(0)})};
+function gagal(){E("ts").textContent=navigator.onLine===false?"Belum ada internet. Sambungkan dulu untuk unduhan pertama.":"Unduhan gagal. Coba lagi sebentar.";E("ul").hidden=false}
+E("ul").onclick=function(){location.reload()};
+async function unduhIsi(){E("ts").textContent="Mengunduh game, sekitar 3 MB...";var v=await(await fetch("../versi.json?t="+Date.now(),{cache:"no-store"})).json(),r=await fetch("../isi.json?v="+Number(v.versi));if(!r.ok)throw 0;var L=[],n=0,rd=r.body.getReader();for(;;){var q=await rd.read();if(q.done)break;L.push(q.value);n+=q.value.length;E("bi").style.width=Math.min(100,n/(v.ukuran+300)*100)+"%"}
+var a=new Uint8Array(n),o=0;L.forEach(function(x){a.set(x,o);o+=x.length});var i=a.indexOf(10);if(i<10||i>4000)throw 0;var h=JSON.parse(new TextDecoder().decode(a.subarray(0,i))),d=a.subarray(i+1),k=await crypto.subtle.importKey("raw",b64(window.KUNCI_ISI),{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
+if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64(h.ttd),d))throw 0;var p=JSON.parse(new TextDecoder().decode(d));await new Promise(function(ok){try{var q=indexedDB.open("kc-isi",1);q.onupgradeneeded=function(){q.result.createObjectStore("b")};q.onerror=ok;q.onsuccess=function(){try{var t=q.result.transaction("b","readwrite");t.objectStore("b").put(p,"isi");t.oncomplete=ok;t.onerror=ok}catch(e){ok()}}}catch(e){ok()}});try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}E("ts").textContent="Membuka kota...";return p}
+function mulaiMuat(){E("ps").hidden=true;E("mu").hidden=false;
+(function(){var V=0,K=1,N=[],NX=["engine.js", "world.js", "model2.js", "armada.js", "anime.js", "iklan.js", "vokal.js", "kota2.js", "game.js"],sudah=0;window.KULIT=K;window.KUNCI_ISI="BJVGsbCrO+JMm3PkUidq51w8Evul4K7unEraJC6+thMb8vsh4igIlDUkkTEIXOJkVSQr8ESvCfe2WhHWbAB01AY=";
+function bawaan(){if(sudah)return;sudah=1;unduhIsi().then(function(r){sudah=0;pakai(r)}).catch(function(){sudah=0;gagal()})}
+function pakai(r){if(sudah)return;sudah=1;document.open();document.write(r.html);document.close();window.APK=1;window.KULIT=K;r.js.forEach(function(q){var s=document.createElement("script");s.text=q[1]+"\n//# sourceURL="+q[0];document.body.appendChild(s)})}
+var jam=setTimeout(bawaan,4000);
+try{var o=indexedDB.open("kc-isi",1);o.onupgradeneeded=function(){o.result.createObjectStore("b")};o.onerror=bawaan;o.onsuccess=function(){try{var d=o.result,g=d.transaction("b").objectStore("b").get("isi");g.onerror=bawaan;g.onsuccess=function(){var r=g.result,hapus=function(){try{d.transaction("b","readwrite").objectStore("b").delete("isi")}catch(e){}};clearTimeout(jam);if(!r||!(r.v>V)||r.kulit>K||!r.html||!r.js){if(r)hapus();return bawaan()}var c={};try{c=JSON.parse(localStorage.getItem("kc-coba"))||{}}catch(e){}if(c.v===r.v&&c.n>=3){try{localStorage.setItem("kc-tolak",r.v);localStorage.removeItem("kc-coba")}catch(e){}hapus();return bawaan()}try{localStorage.setItem("kc-coba",JSON.stringify({v:r.v,n:c.v===r.v?c.n+1:1}))}catch(e){}pakai(r)}}catch(e){bawaan()}}}catch(e){bawaan()}})();
+
+}
+(function(){var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1,ps=navigator.standalone||matchMedia("(display-mode:standalone),(display-mode:fullscreen)").matches;if(ios&&!ps){E("mu").hidden=true;E("ps").hidden=false;E("cb").onclick=mulaiMuat}else mulaiMuat()})();
+})();
+</script></body></html>
