@@ -11,7 +11,7 @@ const $ = (i) => document.getElementById(i), tulis = (e, t, c) => { e.textConten
     const v = await (await ambil("versi.json")).json(), b = new Uint8Array(await (await ambil("isi.json")).arrayBuffer()), n = b.indexOf(10), h = JSON.parse(new TextDecoder().decode(b.subarray(0, n)));
     if (h.versi !== v.versi) tulis($("v"), "isi.json (versi " + h.versi + ") dan versi.json (versi " + v.versi + ") tidak cocok. Unggah keduanya bersamaan.", "b");
     else if (b.length - n - 1 !== v.ukuran) tulis($("v"), "isi.json berubah atau belum terunggah utuh. Unggah ulang berkas aslinya.", "b");
-    else tulis($("v"), "Pusat update menyala. Isi game: versi " + v.versi, "a");
+    else tulis($("v"), "Pusat update menyala. Kode beta: KC-" + v.versi, "a");
   } catch (e) { tulis($("v"), "isi.json atau versi.json belum terbaca.", "b"); }
   try { const d = await (await ambil("info.json")).json(); $("k").textContent = d.kabar || ""; if (/^https:\/\//.test(d.unduh || "")) { const a = document.createElement("a"); a.href = d.unduh; a.textContent = "Unduh APK"; $("u").append(a); } } catch (e) { tulis($("k"), "info.json salah tulis. Periksa tanda kutip dan komanya.", "b"); }
 })();
