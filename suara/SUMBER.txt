@@ -1,0 +1,4 @@
+Suara efek (efek1.mp3), semuanya CC0 / domain publik:
+- Kenney Impact Sounds, RPG Audio (kenney.nl), Starter Kit Racing (github.com/KenneyNL/Starter-Kit-Racing): pukulan, benturan, pintu, langkah, mesin, decit ban
+- Superpowers Asset Packs (github.com/sparklinlabs/superpowers-asset-packs): tembakan, ledakan, kaca, isi peluru
+- ESC-50 (github.com/karolpiczak/ESC-50), hanya klip yang berlabel CC0 dari Freesound: sirene, klakson, helikopter, petir, hewan, sorak
