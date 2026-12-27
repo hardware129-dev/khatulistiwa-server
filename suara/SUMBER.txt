@@ -2,3 +2,10 @@ Suara efek (efek1.mp3), semuanya CC0 / domain publik:
 - Kenney Impact Sounds, RPG Audio (kenney.nl), Starter Kit Racing (github.com/KenneyNL/Starter-Kit-Racing): pukulan, benturan, pintu, langkah, mesin, decit ban
 - Superpowers Asset Packs (github.com/sparklinlabs/superpowers-asset-packs): tembakan, ledakan, kaca, isi peluru
 - ESC-50 (github.com/karolpiczak/ESC-50), hanya klip yang berlabel CC0 dari Freesound: sirene, klakson, helikopter, petir, hewan, sorak
+
+Model dan gerak yang dipakai di dalam permainan (semua bebas dipakai):
+- Rambut: Quaternius (CC0), lewat github.com/chibifire-stages/quaternius-stage
+- Anjing: Quaternius (CC0), lewat github.com/trebeljahr/quaternius-showcase
+- Kucing "Animated Animales Low Poly", ayam jago "Rooster (Animated)" oleh abdolama, burung "5 Low poly animals" oleh styno333: OpenGameArt (CC0)
+- Tekstur asap dan api: Kenney Particle Pack (CC0)
+- Gaya jalan: diolah dari CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu
