@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coba Khatulistiwa City gratis 3 hari</title>
+<meta name="description" content="Game dunia terbuka 3D untuk Android. Unduh versi uji coba dan mainkan gratis selama 3 hari.">
+<meta property="og:title" content="Coba Khatulistiwa City gratis 3 hari">
+<meta property="og:description" content="Game dunia terbuka 3D untuk Android, buatan clickerptk.id.">
+<meta property="og:image" content="https://hardware129-dev.github.io/khatulistiwa-server/coba/kota.jpg">
+<link rel="icon" href="ikon.png">
+<style>
+:root{--d:#06231f;--p:#0e3a33;--k:#f6c731;--t:#fff8e6;--m:#d9442f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--d);color:var(--t);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:relative;min-height:min(78vh,620px);display:flex;align-items:flex-end;background:url(kota.jpg) center/cover}
+header:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#06231f33 0%,#06231f55 40%,#06231f 100%)}
+.w{position:relative;width:100%;max-width:880px;margin:0 auto;padding:24px 20px}
+h1{font-size:clamp(34px,8vw,60px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h1 span{color:var(--k)}
+p{margin:0 0 14px;max-width:62ch}
+.b{display:inline-flex;flex-direction:column;align-items:center;min-width:260px;background:var(--m);color:#fff;text-decoration:none;font-weight:800;font-size:20px;padding:14px 26px;border-radius:14px;box-shadow:0 5px 0 #8f2416}
+.b small{font-weight:500;font-size:13px;opacity:.9}
+.b:active{transform:translateY(3px);box-shadow:0 2px 0 #8f2416}
+.b.mati{background:#54615e;box-shadow:none;pointer-events:none}
+h2{font-size:24px;margin:34px 0 10px;color:var(--k)}
+ol{padding-left:22px;margin:0}li{margin:0 0 8px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:22px}
+.g img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}
+.qr{display:none;gap:18px;align-items:center;background:var(--p);border-radius:16px;padding:18px;margin-top:26px}
+.qr img{width:150px;height:150px;border-radius:8px}
+@media(min-width:760px){.qr{display:flex}}
+.c{background:var(--p);border-left:4px solid var(--k);padding:14px 16px;border-radius:0 12px 12px 0;margin-top:30px;font-size:15px}
+footer{font-size:14px;opacity:.8;padding-bottom:40px}
+a{color:var(--k)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Khatulistiwa City<br><span>coba gratis 3 hari</span></h1>
+<p>Game dunia terbuka 3D untuk Android. Jelajahi kota, naik kendaraan, ikuti misi, atau santai saja menikmati sorenya.</p>
+<a class="b" id="u" href="Khatulistiwa-City-Uji-Coba.apk" download>Unduh untuk Android<small id="k">2,4 MB, Android 7 ke atas</small></a>
+</div></header>
+<main class="w">
+<div class="g"><img src="mobil.jpg" alt="Mobil sport melaju di jalan kota" loading="lazy"><img src="pesta.jpg" alt="Kembang api di atas taman kota pada malam hari" loading="lazy"></div>
+<h2>Cara memasang</h2>
+<ol>
+<li>Tekan tombol unduh di atas, lalu buka berkasnya.</li>
+<li>Kalau HP bertanya, izinkan pemasangan dari sumber ini. Peringatan itu muncul karena gamenya belum ada di Play Store.</li>
+<li>Buka gamenya, pilih tokoh, lalu tekan Main.</li>
+</ol>
+<h2>Tentang uji coba</h2>
+<p>Kamu bisa bermain selama <b id="h">3 hari</b> sejak pertama kali dibuka. Setelah itu gamenya terkunci, dan kamu bisa menghubungi kami untuk versi lengkapnya.</p>
+<p>Ini masih versi beta, jadi mungkin ada yang belum sempurna. Kalau menemukan masalah, <a href="https://wa.me/6285750322832?text=Halo%20clickerptk.id%2C%20saya%20mencoba%20Khatulistiwa%20City%20dan%20mau%20melapor%3A%20">kabari kami lewat WhatsApp</a>.</p>
+<div class="qr"><img src="qr.png" alt="Kode QR ke halaman ini"><div><b>Sedang membuka di komputer?</b><br>Pindai kode ini dengan kamera HP Android-mu.</div></div>
+<div class="c"><b>Kota di game ini adalah replika fiksi.</b> Nama tempat, barang, dan tokohnya hanya rekaan, dan tidak mencerminkan aslinya.</div>
+</main>
+<footer class="w">Khatulistiwa City by clickerptk.id</footer>
+<script>
+fetch("coba.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(q){
+  if(q.hari>0){document.getElementById("h").textContent=q.hari+" hari";document.querySelector("h1 span").textContent="coba gratis "+q.hari+" hari"}
+  if(q.aktif===0||q.sampai&&Date.now()>Date.parse(q.sampai+"T23:59:59+07:00")){var u=document.getElementById("u");u.classList.add("mati");u.removeAttribute("href");u.firstChild.textContent="Masa uji coba sudah ditutup";document.getElementById("k").textContent="Hubungi clickerptk.id lewat WhatsApp"}
+}).catch(function(){});
+</script>
+</body>
+</html>
