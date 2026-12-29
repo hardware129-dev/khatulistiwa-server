@@ -68,11 +68,15 @@ a{color:var(--k)}
 <div class="qr"><img src="qr.png" alt="Kode QR ke halaman ini"><div><b>Sedang membuka di komputer?</b><br>Pindai kode ini dengan kamera HP Android-mu.</div></div>
 <div class="c"><b>Kota di game ini adalah replika fiksi.</b> Nama tempat, barang, dan tokohnya hanya rekaan, dan tidak mencerminkan aslinya.</div>
 </main>
-<footer class="w">Khatulistiwa City by clickerptk.id</footer>
+<footer class="w">Khatulistiwa City by clickerptk.id<br>Halaman ini menghitung jumlah tombol unduh ditekan, tanpa data pribadi.</footer>
 <script>
 fetch("coba.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(q){
   if(q.hari>0){document.getElementById("h").textContent=q.hari+" hari";document.querySelector("h1 span").textContent="coba gratis "+q.hari+" hari"}
   if(q.aktif===0||q.sampai&&Date.now()>Date.parse(q.sampai+"T23:59:59+07:00")){var u=document.getElementById("u");u.classList.add("mati");u.removeAttribute("href");u.firstChild.textContent="Masa uji coba sudah ditutup";document.getElementById("k").textContent="Hubungi clickerptk.id lewat WhatsApp"}
+}).catch(function(){});
+fetch("../info.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(q){
+  if(!/^https:\/\/[a-z0-9.-]+$/i.test(q.ai||""))return;
+  [["u","a"],["ib","i"]].forEach(function(p){document.getElementById(p[0]).addEventListener("click",function(){if(this.hasAttribute("href"))try{navigator.sendBeacon(q.ai+"/unduh?j="+p[1],"1")}catch(e){}})})
 }).catch(function(){});
 </script>
 </body>
